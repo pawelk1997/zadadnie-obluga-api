@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator walut</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator walut (NBP)</h1>
+
+        <form method="POST" class="form-box">
+            <label for="waluta">Wybierz walutę:</label>
+            <select name="waluta" id="waluta">
+                {% for rate in rates %}
+                    <option value="{{ rate.code }}">{{ rate.code }} ({{ rate.currency }})</option>
+                {% endfor %}
+            </select>
+
+            <label for="ilosc">Ilość:</label>
+            <input type="number" step="0.01" name="ilosc" id="ilosc" required>
+
+            <button type="submit">Przelicz</button>
+        </form>
+
+        {% if wynik %}
+            <div class="result">
+                <h2>Wynik: {{ wynik }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
